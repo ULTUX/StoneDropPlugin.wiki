@@ -1,0 +1,134 @@
+# This page explains all about config.yml file located in plugin folder
+## Introduction
+The configuration of this plugin is written in `config.yml` file, which according to wikipedia is a human-readable data-serialization language. In this language/file indents are really important (usually its 2 spaces or tab). Every indent represents a new section/subsection. To add a comment you simply write `#` before the text - it wont be read by computer. Its really simple and easy to understand by us, humans.
+## Adding new material to the drop list
+To add a new material you have to find `chances:` section. Usually it is somewhere on the beginning of the file. After you've found it you have to go to a new line and make an indent. Now add item that you want to be dropped like this:
+``` yml
+  MATERIAL_NAME:
+    fortune-0:
+      chance: <FLOATING_POINT_NUMBER>
+      max-amount: <INTEGER_NUMBER>
+      min-amount: <INTEGER_NUMBER>
+    fortune-1:
+      chance: <FLOATING_POINT_NUMBER>
+      max-amount: <INTEGER_NUMBER>
+      min-amount: <INTEGER_NUMBER>
+    fortune-2:
+      chance: <FLOATING_POINT_NUMBER>
+      max-amount: <INTEGER_NUMBER>
+      min-amount: <INTEGER_NUMBER>
+    fortune-3:
+      chance: <FLOATING_POINT_NUMBER>
+      max-amount: <INTEGER_NUMBER>
+      min-amount: <INTEGER_NUMBER>
+# The following lines are optional - if the item has to be enchanted
+    enchant:
+        ENCHANT_NAME: <ENCHANT_LEVEL>
+```
+Where `MATERIAL_NAME` is a minecraft material specified [**on this webpage**](https://papermc.io/javadocs/paper/1.16/org/bukkit/Material.html) and `ENCHANT_NAME` is an enchant specified [**here**](https://papermc.io/javadocs/paper/1.16/org/bukkit/enchantments/Enchantment.html) (Usually its the same as as the in game enchant, but sometimes its different - i.e. *Fortune* is specified as `LOOT_BONUS_BLOCKS`, so **BE AWARE**)
+
+
+Every item section has to include four subsections: 
+- `fortune-0` - what happens when a player is holding a pickaxe with no fortune on it
+- `fortune-1` - what happens when a player is holding a pickaxe enchanted fortune 1
+- `fortune-2` - what happens when a player is holding a pickaxe enchanted fortune 2
+- `fortune-3` - what happens when a player is holding a pickaxe enchanted fortune 3
+
+Every one of theese has to additionally include:
+- `chance` - a chance of this item dropped specified by a number from 0 to 1 (i.e. `chance: 0.2`)
+- `min-amount` - a minimal amount of items to be dropped (i.e. `max-amount: 2`)
+- `max-amount` - a maximal amount of items to be dropped (i.e. `max-amount: 2`)
+### Adding enchant to your item
+Additionally it is optional to add an enchant for the item. To do this, in the `MATERIAL_NAME` subsection you have to add something like this:
+```yml
+    enchant:
+      ENCHANT_NAME: <enchant level>
+```
+
+### Example item configuration
+``` yml
+  DIAMOND_PICKAXE:
+    fortune-0:
+      chance: 0.0015
+      max-amount: 1
+      min-amount: 1
+    fortune-1:
+      chance: 0.0015
+      max-amount: 2
+      min-amount: 1
+    fortune-2:
+      chance: 0.002
+      max-amount: 3
+      min-amount: 2
+    fortune-3:
+      chance: 0.002
+      max-amount: 4
+      min-amount: 3
+    enchant:
+      unbreaking: 3
+      mending: 1
+```
+
+## Configuring mystery chest
+To change the chance of mystery chest appearing while mining change `chest-spawn-chance:` to your preferences. Example:
+``` yml
+chest-spawn-chance: 5.0E-6 #It's also allowed to use normal floating point numbers - not scientific
+```
+Next up is configuring the contents of the mystery chest. It is specified on `chest: ` subsection. It's similar to the previous one, but a little bit different. This is a general template:
+``` yml
+chest:
+  MATERIAL_NAME:
+    chance: <FLOATING_POINT_NUMBER>
+    min: <INTEGER_NUMBER>
+    max: <INTEGER_NUMBER>
+# The following lines are optional - if the item has to be enchanted
+  enchant:
+    enchant_name: <ENCHANT_LEVEL>
+```
+As in previous example the `MATERIAL_NAME` is one listed [**on this webpage**](https://papermc.io/javadocs/paper/1.16/org/bukkit/Material.html) and `enchant_name` is one listed [**here**](https://papermc.io/javadocs/paper/1.16/org/bukkit/enchantments/Enchantment.html)
+##
+
+## The rest of configuration
+In this config file you can also configure:
+- From what blocks should the items be dropped
+- How many experience should be dropped from blocks
+- If the ores should drop items or not
+- Should items be added directly to player's inventory
+- Toggle displaying of update message on join
+- Set disabled worlds
+### Configuring from which blocks should the items be dropped
+It can be configured by listing the blocks with `"-"` before in dropBlocks subsection. Example
+``` yml
+dropBlocks:
+  - STONE
+  - ANDESITE
+  - GRANITE
+```
+### Amount of experience dropped
+This line should be set to desired value:
+```yml
+experience: 3.0
+```
+### Setting drop from ores
+This toggles a drop of normal vanilla like items from ores
+``` yml
+ore-drop: true
+```
+### Setting disabled worlds
+Similarly to drop blocks:
+``` yml
+disabled-worlds:
+  - world_nether
+  - some_random_world_name
+```
+### If the items should be dropped directly to players inventory
+``` yml
+drop-to-inventory: false # Or true
+```
+### Toggle displaying update message
+``` yml
+display-update-message: true # Or true
+```
+
+# Example config.yml file with all the values set
+An example config file can be found on this project's repository - [*here - latest version of config.yml file*](https://github.com/ULTUX/StoneDropPlugin/blob/master/src/main/resources/config.yml)

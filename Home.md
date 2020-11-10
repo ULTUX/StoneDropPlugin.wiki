@@ -1,2 +1,2 @@
-Welcome to the StoneDropPlugin wiki!
-This site is still under maintenance, come back later!
+# Welcome to the StoneDropPlugin wiki!
+This page will be developed accordingly to plugin development, but currently there is only one page: [config file tutorial](https://github.com/ULTUX/StoneDropPlugin/wiki/Config-file)

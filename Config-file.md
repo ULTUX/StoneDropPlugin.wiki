@@ -2,7 +2,7 @@
 ## Introduction
 The configuration of this plugin is written in the `config.yml` file, which according to Wikipedia is a human-readable data serialization language. In this language/file indents are important (usually its 2 spaces or tab). Every indent represents a new section/subsection. To add a comment you simply write `#` before the text - it won't be read by the computer. It's really simple and easy to understand by us, humans.
 ## Adding new material to the drop list
-To add a new material you have to find `chances:` section. Usually it is somewhere on the beginning of the file. After you've found it you have to go to a new line and make an indent. Now add item that you want to be dropped like this:
+To add a new material you have to find `chances:` section. Usually it is somewhere in the beginning of the file. After you've found it you have to go to a new line and make an indent. Now add item that you want to be dropped like this:
 ``` yml
   MATERIAL_NAME:
     fortune-0:

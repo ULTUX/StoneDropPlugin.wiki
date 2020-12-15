@@ -1,0 +1,1 @@
+If you are still having problems please visit our [Discord Server](https://discord.com/invite/4gsa9wCCST) and ask your questions.

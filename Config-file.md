@@ -11,7 +11,7 @@
     - [Disabled worlds](#setting-disabled-worlds)
     - [Dropping items to inventory](#if-the-items-should-be-dropped-directly-to-the-players-inventory)
     - [Displaying update message](#toggle-displaying-update-message)
-* [Example config file](#example-config.yml-file)
+* [Example config file](#example-configyml-file)
 ## Introduction
 The configuration of this plugin is written in the `config.yml` file, which according to Wikipedia is a human-readable data serialization language. In this language/file indents are important (usually its 2 spaces or tab). Every indent represents a new section/subsection. To add a comment you simply write `#` before the text - it won't be read by the computer. It's really simple and easy to understand by us, humans.
 ## Adding new material to the drop list

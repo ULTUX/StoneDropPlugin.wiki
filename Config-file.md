@@ -1,4 +1,17 @@
-# This page explains all about the config.yml file located in the plugin folder
+# All about config.yml
+## Sections
+* [Introduction](#introduction)
+* [Adding enchantments](#adding-enchant-to-your-item)
+* [Example](#example-item-configuration)
+* [Mystery Chest](#configuring-mystery-chest)
+* [Other config parameters](#the-rest-of-the-configuration):
+    - [Blocks affected by StoneDrop](#configuring-from-which-blocks-should-the-items-be-dropped)
+    - [Experience dropped](#amount-of-experience-dropped)
+    - [Drop from ores](#setting-drop-from-ores)
+    - [Disabled worlds](#setting-disabled-worlds)
+    - [Dropping items to inventory](#if-the-items-should-be-dropped-directly-to-the-players-inventory)
+    - [Displaying update message](#toggle-displaying-update-message)
+* [Example config file](#example-config.yml-file)
 ## Introduction
 The configuration of this plugin is written in the `config.yml` file, which according to Wikipedia is a human-readable data serialization language. In this language/file indents are important (usually its 2 spaces or tab). Every indent represents a new section/subsection. To add a comment you simply write `#` before the text - it won't be read by the computer. It's really simple and easy to understand by us, humans.
 ## Adding new material to the drop list
@@ -130,5 +143,5 @@ drop-to-inventory: false # Or true
 display-update-message: true # Or true
 ```
 
-# Example config.yml file with all the values set
+# Example config.yml file
 An example config file can be found on this project's repository - [*here - the latest version of config.yml file*](https://github.com/ULTUX/StoneDropPlugin/blob/master/src/main/resources/config.yml)

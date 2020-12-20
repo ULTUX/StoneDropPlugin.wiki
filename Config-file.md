@@ -13,7 +13,7 @@
     - [Displaying update message](#toggle-displaying-update-message)
 * [Example config file](#example-configyml-file)
 ## Introduction
-The configuration of this plugin is written in the `config.yml` file, which according to Wikipedia is a human-readable data serialization language. In this language/file indents are important (usually its 2 spaces or tab). Every indent represents a new section/subsection. To add a comment you simply write `#` before the text - it won't be read by the computer. It's really simple and easy to understand by us, humans.
+The configuration of this plugin is written in the `config.yml` file, which according to [Wikipedia](https://en.wikipedia.org/wiki/YAML) is a human-readable data serialization language. In this language/file indents are important (usually its 2 spaces or tab). Every indent represents a new section/subsection. To add a comment you simply write `#` before the text - it won't be read by the computer. It's really simple and easy to understand by us, humans.
 ## Adding new material to the drop list
 To add a new material you have to find `chances:` section. Usually it is somewhere in the beginning of the file. After you've found it you have to go to a new line and make an indent. Now add item that you want to be dropped like this:
 ``` yml
@@ -118,16 +118,16 @@ dropBlocks:
   - GRANITE
 ```
 ### Amount of experience dropped
-This line should be set to the desired value:
+Experience dropped is calculated accordingly to the player's current experience nonetheless, it is advised to set this value below `1.0`, like `0.3`. This line should be set to the desired value:
 ```yml
 experience: 3.0
 ```
-### Setting drop from ores
-This toggles a drop of normal vanilla-like items from ores
+### Set drop from ores
+This toggles a drop of normal, vanilla items from ores
 ``` yml
 ore-drop: true
 ```
-### Setting disabled worlds
+### Adding disabled worlds
 Similarly to drop blocks:
 ``` yml
 disabled-worlds:
@@ -140,7 +140,7 @@ drop-to-inventory: false # Or true
 ```
 ### Toggle displaying update message
 ``` yml
-display-update-message: true # Or true
+display-update-message: true # Or false
 ```
 
 # Example config.yml file

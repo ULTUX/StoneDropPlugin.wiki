@@ -2,6 +2,8 @@
 ## Sections
 * [Introduction](#introduction)
 * [Adding enchantments](#adding-enchant-to-your-item)
+* [Specifing item drop on Y level range](#add-item-drop-on-specific-y-levels)
+* [Adding a custom name to item](#adding-custom-name)
 * [Example](#example-item-configuration)
 * [Mystery Chest](#configuring-mystery-chest)
 * [Other config parameters](#the-rest-of-the-configuration):
@@ -34,9 +36,12 @@ To add a new material you have to find `chances:` section. Usually it is somewhe
       chance: <FLOATING_POINT_NUMBER>
       max-amount: <INTEGER_NUMBER>
       min-amount: <INTEGER_NUMBER>
-# The following lines are optional - if the item has to be enchanted
+# The following lines are optional
     enchant:
         ENCHANT_NAME: <ENCHANT_LEVEL>
+    minLevel: <INTEGER> # This is optional. Sets minimal Y level the item can be dropped on.
+    maxLevel: <INTEGER> # Also optional, but if minLevel is specified, then required. Sets maximal Y level the item can be dropped on
+    customName: "&2Example item name coloured green" # Optional, used to set the custom name of dropped item.
 ```
 Where `MATERIAL_NAME` is a Minecraft material specified [**on this webpage**](https://papermc.io/javadocs/paper/1.16/org/bukkit/Material.html) and `ENCHANT_NAME` is an enchant specified [**here**](https://papermc.io/javadocs/paper/1.16/org/bukkit/enchantments/Enchantment.html) (Usually its the same as the in-game enchant, but sometimes its different - i.e. *Fortune* is specified as `LOOT_BONUS_BLOCKS`, so **BE AWARE**)
 
@@ -60,28 +65,76 @@ Additionally, it is optional to add an enchant for the item. To do this, in the 
 
 ### Example item configuration
 ``` yml
-  DIAMOND_PICKAXE:
+chances:
+  DIAMOND:
     fortune-0:
-      chance: 0.0015
+      chance: 0.0025
       max-amount: 1
       min-amount: 1
     fortune-1:
-      chance: 0.0015
+      chance: 0.0025
       max-amount: 2
       min-amount: 1
     fortune-2:
-      chance: 0.002
+      chance: 0.003
       max-amount: 3
       min-amount: 2
     fortune-3:
-      chance: 0.002
+      chance: 0.00325
       max-amount: 4
       min-amount: 3
-    enchant:
-      unbreaking: 3
-      mending: 1
 ```
+## Add item drop on specific Y levels
+_**This is a recently added feature, so if you encounter any errors please let us know!**_
 
+This plugin also supports item drop on specific Y levels. What it means is that server administrator can set any item to be dropped only on a range of Y levels, for example, a diamond can be only found on levels Y: _<0, 25>_. To do that, a server owner or admin has to add two new properties to the item in `config.yml` file - `minLevel` and `maxLevel`, those two parameters define in what range the item can be dropped. Please remember, that those parameters have to be indented only by one level after the item name, as shown in the example.
+``` yml
+chances:
+  DIAMOND:
+    minLevel: 0
+    maxLevel: 25
+    fortune-0:
+      chance: 0.0025
+      max-amount: 1
+      min-amount: 1
+    fortune-1:
+      chance: 0.0025
+      max-amount: 2
+      min-amount: 1
+    fortune-2:
+      chance: 0.003
+      max-amount: 3
+      min-amount: 2
+    fortune-3:
+      chance: 0.00325
+      max-amount: 4
+      min-amount: 3
+```
+This configuration defines a drop of a diamond only on a Y level range from 0 to 25.
+## Adding a custom name to an item
+It is also possible to set the custom name of the item dropped. To do that, all that is required is one additional parameter: `customName` followed by item name. Example:
+``` yml
+chances:
+  DIAMOND:
+    customName: "&2This is a custom name coloured green"
+    fortune-0:
+      chance: 0.0025
+      max-amount: 1
+      min-amount: 1
+    fortune-1:
+      chance: 0.0025
+      max-amount: 2
+      min-amount: 1
+    fortune-2:
+      chance: 0.003
+      max-amount: 3
+      min-amount: 2
+    fortune-3:
+      chance: 0.00325
+      max-amount: 4
+      min-amount: 3
+```
+That configuration defines a diamond to be dropped with custom name _This is a custom name coloured green_.
 ## Configuring mystery chest
 To change the chance of the mystery chest appearing while mining change `chest-spawn-chance:` to your preferences. Example:
 ``` yml

@@ -3,7 +3,7 @@
 * [Introduction](#introduction)
 * [Adding enchantments](#adding-enchant-to-your-item)
 * [Specifing item drop on Y level range](#add-item-drop-on-specific-y-levels)
-* [Adding a custom name to item](#adding-custom-name)
+* [Adding a custom name to item](#adding-a-custom-name-to-an-item)
 * [Example](#example-item-configuration)
 * [Mystery Chest](#configuring-mystery-chest)
 * [Other config parameters](#the-rest-of-the-configuration):

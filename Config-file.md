@@ -9,6 +9,7 @@
 * [Other config parameters](#the-rest-of-the-configuration):
     - [Blocks affected by StoneDrop](#configuring-from-which-blocks-should-the-items-be-dropped)
     - [Experience dropped](#amount-of-experience-dropped)
+    - [drop exp orbs](#choose-xp-or-xp-orbs)
     - [Drop from ores](#set-drop-from-ores)
     - [Disabled worlds](#setting-disabled-worlds)
     - [Dropping items to inventory](#if-the-items-should-be-dropped-directly-to-the-players-inventory)
@@ -174,6 +175,11 @@ dropBlocks:
 Experience dropped is calculated accordingly to the player's current experience nonetheless, it is advised to set this value below `1.0`, like `0.3`. This line should be set to the desired value:
 ```yml
 experience: 3.0
+```
+### Choose xp or xp orbs
+Set to "drop-exp-orb:true" if u want to repair mending tools or to false to get xp directly to your xp bar
+``` yml
+drop-exp-orb: true
 ```
 ### Set drop from ores
 This toggles a drop of normal, vanilla items from ores

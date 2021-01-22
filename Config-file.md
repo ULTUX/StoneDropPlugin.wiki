@@ -9,7 +9,7 @@
 * [Other config parameters](#the-rest-of-the-configuration):
     - [Blocks affected by StoneDrop](#configuring-from-which-blocks-should-the-items-be-dropped)
     - [Experience dropped](#amount-of-experience-dropped)
-    - [drop exp orbs](#choose-xp-or-xp-orbs)
+    - [Drop exp orbs](#choose-xp-or-xp-orbs)
     - [Drop from ores](#set-drop-from-ores)
     - [Disabled worlds](#setting-disabled-worlds)
     - [Dropping items to inventory](#if-the-items-should-be-dropped-directly-to-the-players-inventory)

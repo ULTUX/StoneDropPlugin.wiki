@@ -14,6 +14,9 @@
     - [Disabled worlds](#setting-disabled-worlds)
     - [Dropping items to inventory](#if-the-items-should-be-dropped-directly-to-the-players-inventory)
     - [Displaying update message](#toggle-displaying-update-message)
+    - [Toggling *player has found a treasure chest* message broadcast](#broadcasting-a-message-when-a-player-finds-treasure-chest)
+    - [Chest drop to inventory](#set-treasure-chest-drop-directly-to-inventory)
+    - [Change volume](#change-volume)
 * [Example config file](#example-configyml-file)
 ## Introduction
 The configuration of this plugin is written in the `config.yml` file, which according to [Wikipedia](https://en.wikipedia.org/wiki/YAML) is a human-readable data serialization language. In this language/file indents are important (usually its 2 spaces or tab). Every indent represents a new section/subsection. To add a comment you simply write `#` before the text - it won't be read by the computer. It's really simple and easy to understand by us, humans.
@@ -201,6 +204,19 @@ drop-to-inventory: false # Or true
 ``` yml
 display-update-message: true # Or false
 ```
-
+### Set treasure chest drop directly to inventory
+You can set to have treasure contents dropped directly into players inventory instead of spawning the chest. Just change this line:
+``` yml
+drop-chest-to-inventory: false
+```
+### Change volume
+Must be a value between 0.0 and 1.0
+``` yml
+volume: 0.3
+```
+### Broadcasting a message when a player finds treasure chest
+``` yml
+treasure-broadcast: true
+```
 # Example config.yml file
 An example config file can be found on this project's repository - [*here - the latest version of config.yml file*](https://github.com/ULTUX/StoneDropPlugin/blob/master/src/main/resources/config.yml)

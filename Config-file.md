@@ -4,6 +4,7 @@
 * [Adding enchantments](#adding-enchant-to-your-item)
 * [Specifing item drop on Y level range](#add-item-drop-on-specific-y-levels)
 * [Adding a custom name to item](#adding-a-custom-name-to-an-item)
+* [Adding command execution](#adding-command-execution)
 * [Example](#example-item-configuration)
 * [Mystery Chest](#configuring-mystery-chest)
 * [Other config parameters](#the-rest-of-the-configuration):
@@ -139,6 +140,15 @@ chances:
       min-amount: 3
 ```
 That configuration defines a diamond to be dropped with custom name _This is a custom name coloured green_.
+## Adding command execution
+Since version 1.9.6 of the plugin you can add a chance of command execution while mining stone!
+To do that simply find `executeCommands` section in *config* and in the new line indented with 2 spaces add command quoted command with chance after colon. Use *@player* for a player name. See example below.
+``` yml
+#List of commands that could be executed (use @name for player name)
+#In this example: 10% chance of executing command give on player.
+executeCommands:
+  "give @player golden_apple 20": 0.2
+```
 ## Configuring mystery chest
 To change the chance of the mystery chest appearing while mining change `chest-spawn-chance:` to your preferences. Example:
 ``` yml

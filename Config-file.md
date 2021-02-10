@@ -147,7 +147,7 @@ To do that simply find `executeCommands` section in *config* and in the new line
 #List of commands that could be executed (use @name for player name)
 #In this example: 10% chance of executing command give on player.
 executeCommands:
-  "give @player golden_apple 20": 0.2
+  "give @player golden_apple 20": 0.1
 ```
 ## Configuring mystery chest
 To change the chance of the mystery chest appearing while mining change `chest-spawn-chance:` to your preferences. Example:

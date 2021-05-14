@@ -217,7 +217,7 @@ display-update-message: true # Or false
 ### Set treasure chest drop directly to inventory
 You can globally set to have treasure contents dropped directly into players inventory instead of spawning the chest. Just change this line:
 ``` yml
-drop-chest-to-inventory: false
+drop-chest-to-inventory-global: false
 ```
 This option works globally meaning it won't be affected by any permission.
 If you want only chosen players to use this option then leave this line set to `false` and give `stonedrop.chest.to-inventory` permission to those players.

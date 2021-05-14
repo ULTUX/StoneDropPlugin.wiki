@@ -1,23 +1,27 @@
 # All about config.yml
 ## Sections
 * [Introduction](#introduction)
+* [Adding new drop item](#adding-new-material-to-the-drop-list)
 * [Adding enchantments](#adding-enchant-to-your-item)
 * [Specifing item drop on Y level range](#add-item-drop-on-specific-y-levels)
 * [Adding a custom name to item](#adding-a-custom-name-to-an-item)
 * [Adding command execution](#adding-command-execution)
-* [Example](#example-item-configuration)
+* [Drop from ores](#set-drop-from-ores)
+* [Ore whitelist](#ore-whitelist)
 * [Mystery Chest](#configuring-mystery-chest)
 * [Other config parameters](#the-rest-of-the-configuration):
     - [Blocks affected by StoneDrop](#configuring-from-which-blocks-should-the-items-be-dropped)
     - [Experience dropped](#amount-of-experience-dropped)
     - [Drop exp orbs](#choose-xp-or-xp-orbs)
-    - [Drop from ores](#set-drop-from-ores)
     - [Disabled worlds](#setting-disabled-worlds)
     - [Dropping items to inventory](#if-the-items-should-be-dropped-directly-to-the-players-inventory)
     - [Displaying update message](#toggle-displaying-update-message)
     - [Toggling *player has found a treasure chest* message broadcast](#broadcasting-a-message-when-a-player-finds-treasure-chest)
     - [Chest drop to inventory](#set-treasure-chest-drop-directly-to-inventory)
     - [Change volume](#change-volume)
+    - [Realistic drop](#realistic-drop)
+* [Example basic item configuration](#example-basic-item-configuration)
+* [Example full item configuration](#example-full-item-configuration)
 * [Example config file](#example-configyml-file)
 ## Introduction
 The configuration of this plugin is written in the `config.yml` file, which according to [Wikipedia](https://en.wikipedia.org/wiki/YAML) is a human-readable data serialization language. In this language/file indents are important (usually its 2 spaces or tab). Every indent represents a new section/subsection. To add a comment you simply write `#` before the text - it won't be read by the computer. It's really simple and easy to understand by us, humans.
@@ -61,34 +65,13 @@ Every one of these has to additionally include:
 - `chance` - a chance of this item dropped specified by a number from 0 to 1 (i.e. `chance: 0.2`)
 - `min-amount` - a minimal amount of items to be dropped (i.e. `max-amount: 2`)
 - `max-amount` - a maximal amount of items to be dropped (i.e. `max-amount: 2`)
-### Adding enchant to your item
+## Adding enchant to your item
 Additionally, it is optional to add an enchant for the item. To do this, in the `MATERIAL_NAME` subsection you have to add something like this:
 ```yml
     enchant:
       ENCHANT_NAME: <enchant level>
 ```
 
-### Example item configuration
-``` yml
-chances:
-  DIAMOND:
-    fortune-0:
-      chance: 0.0025
-      max-amount: 1
-      min-amount: 1
-    fortune-1:
-      chance: 0.0025
-      max-amount: 2
-      min-amount: 1
-    fortune-2:
-      chance: 0.003
-      max-amount: 3
-      min-amount: 2
-    fortune-3:
-      chance: 0.00325
-      max-amount: 4
-      min-amount: 3
-```
 ## Add item drop on specific Y levels
 _**This is a recently added feature, so if you encounter any errors please let us know!**_
 
@@ -149,6 +132,23 @@ To do that simply find `executeCommands` section in *config* and in the new line
 executeCommands:
   "give @player golden_apple 20": 0.1
 ```
+
+### Set drop from ores
+This toggles a drop of normal, vanilla items from ores. Can be helpful against the cheaters.
+``` yml
+ore-drop: true
+```
+## Ore whitelist
+This option can be used when you want to override ore drop for specific ores.
+```yml
+#If ore-drop is False, some specific ores can drop anyway. This is white list drop ores.
+#If there is no, type []
+ores-whitelist:
+  - COAL_ORE
+  - REDSTONE_ORE
+  - GLOWING_REDSTONE_ORE
+```
+
 ## Configuring mystery chest
 To change the chance of the mystery chest appearing while mining change `chest-spawn-chance:` to your preferences. Example:
 ``` yml
@@ -166,7 +166,6 @@ chest:
     enchant_name: <ENCHANT_LEVEL>
 ```
 As in previous example the `MATERIAL_NAME` is one listed [**on this webpage**](https://papermc.io/javadocs/paper/1.16/org/bukkit/Material.html) and `enchant_name` is one listed [**here**](https://papermc.io/javadocs/paper/1.16/org/bukkit/enchantments/Enchantment.html)
-##
 
 ## The rest of the configuration
 In this config file you can also configure:
@@ -194,11 +193,7 @@ Set to "drop-exp-orb:true" if u want to repair mending tools or to false to get 
 ``` yml
 drop-exp-orb: true
 ```
-### Set drop from ores
-This toggles a drop of normal, vanilla items from ores
-``` yml
-ore-drop: true
-```
+
 ### Adding disabled worlds
 Similarly to drop blocks:
 ``` yml
@@ -229,6 +224,64 @@ volume: 0.3
 ### Broadcasting a message when a player finds treasure chest
 ``` yml
 treasure-broadcast: true
+```
+### Realistic drop
+If you want to have items spawned more naturally (like if you destroyed the chest) then this option might be very helpful
+```yml
+#realistic multi direction drop spread
+realistic-drop: true
+```
+## Example basic item configuration
+``` yml
+chances:
+  DIAMOND:
+    fortune-0:
+      chance: 0.0025
+      max-amount: 1
+      min-amount: 1
+    fortune-1:
+      chance: 0.0025
+      max-amount: 2
+      min-amount: 1
+    fortune-2:
+      chance: 0.003
+      max-amount: 3
+      min-amount: 2
+    fortune-3:
+      chance: 0.00325
+      max-amount: 4
+      min-amount: 3
+```
+## Example full item configuration
+```yml
+  DIAMOND_PICKAXE:
+    minLevel: 0   #Min Y level to drop this item
+    maxLevel: 256 #Max Y level to drop this item
+    customName: "&b&lCustom named item!"
+    fortune-0:
+      chance: 0.002
+      max-amount: 1
+      min-amount: 1
+    fortune-1:
+      chance: 0.003
+      max-amount: 1
+      min-amount: 1
+    fortune-2:
+      chance: 0.004
+      max-amount: 1
+      min-amount: 1
+    fortune-3:
+      chance: 0.005
+      max-amount: 1
+      min-amount: 1
+    silk_touch-1:
+      chance: 0.1
+      max-amount: 1
+      min-amount: 1
+    enchant:      #List of all enchantments that should be applied
+      silk_touch: 1
+    biomes:       #Drop only on following biomes
+      - Mountains
 ```
 # Example config.yml file
 An example config file can be found on this project's repository - [*here - the latest version of config.yml file*](https://github.com/ULTUX/StoneDropPlugin/blob/master/src/main/resources/config.yml)

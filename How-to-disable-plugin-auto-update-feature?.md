@@ -1,5 +1,5 @@
 If you want to use preview version of plugin that hasn't been yet released to Bukkit, you will first need to disable plugin auto-update feature, to do this:
-1. Go to `/plugins/Updater`
+1. Go to `plugins/Updater`
 2. Open config.yml
 3. Edit `disabled` and set it to `true`
 
